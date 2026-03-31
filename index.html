@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catalogue Outils IA — EDHEC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* ── Charte Laurence Bastet-Saussol ── */
+  --marine:   #0D2B4E;
+  --arctique: #0AB4B4;
+  --rose:     #C47FA0;
+  --or:       #C8961A;
+  --glacier:  #F0F6FA;
+
+  --bg: var(--glacier);
+  --bg-card: #ffffff;
+  --border: #dde4ed;
+  --text: #0D2B4E;
+  --text2: #3d5470;
+  --textm: #8a9ab0;
+  --a-neon: #00e676; --a-dark: #005c2a; --a-bg: #e6fff1; --a-border: #00c85a;
+  --t-neon: #ff6d00; --t-dark: #7a3300; --t-bg: #fff2e8; --t-border: #ff6d00;
+  --s-neon: #d500f9; --s-dark: #5c0070; --s-bg: #faf0ff; --s-border: #d500f9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; padding: 0 0 80px; min-height: 100vh; }
+
+/* ── HEADER BRAND ── */
+header {
+  background: var(--marine);
+  width: 100%;
+  margin-bottom: 32px;
+  padding: 32px 28px 0;
+  position: relative;
+}
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-bottom: 28px;
+}
+.h-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.h-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--arctique);
+}
+/* rose pill tag */
+.h-rose-tag {
+  display: inline-block;
+  background: var(--rose);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  width: fit-content;
+}
+.h-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+.h-left h1 .hi { color: var(--arctique); font-style: italic; }
+.h-left p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 8px;
+  font-weight: 400;
+}
+/* accent line under title */
+.h-accent-line {
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--arctique) 0%, var(--rose) 50%, var(--or) 100%);
+  border-radius: 0;
+  margin-top: 0;
+  position: absolute;
+  bottom: 0; left: 0;
+}
+
+.h-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.hs {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px;
+  font-family: 'Inter', sans-serif;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hs-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.hs-n { font-size: 22px; font-weight: 700; color: #fff; }
+.hs-l { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.55); }
+.hs.a .hs-dot { background: var(--a-neon); box-shadow: 0 0 8px var(--a-neon); }
+.hs.t .hs-dot { background: var(--t-neon); box-shadow: 0 0 8px var(--t-neon); }
+.hs.s .hs-dot { background: var(--s-neon); box-shadow: 0 0 8px var(--s-neon); }
+.h-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.h-stats-wrap { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.h-signature { font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); }
+
+
+.filters { max-width: 1280px; margin: 0 auto 24px; padding: 0 28px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sw { position: relative; flex: 1; min-width: 180px; max-width: 260px; }
+.sw svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--textm); pointer-events: none; }
+input[type=text] { width: 100%; background: #fff; border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'Inter', sans-serif; font-size: 13px; padding: 8px 10px 8px 34px; outline: none; transition: border-color .2s; }
+input[type=text]:focus { border-color: var(--text); }
+input[type=text]::placeholder { color: var(--textm); }
+
+.fgrp { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+.fgrp label { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--textm); font-weight: 600; }
+.btn { background: #fff; border: 1.5px solid var(--border); border-radius: 7px; color: var(--text2); cursor: pointer; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 13px; transition: all .15s; white-space: nowrap; }
+.btn:hover { border-color: var(--text); color: var(--text); }
+.btn.on-a { background: var(--a-bg); border-color: var(--a-border); color: var(--a-dark); font-weight: 700; box-shadow: 0 0 0 3px #00e67628; }
+.btn.on-t { background: var(--t-bg); border-color: var(--t-border); color: var(--t-dark); font-weight: 700; box-shadow: 0 0 0 3px #ff6d0028; }
+.btn.on-s { background: var(--s-bg); border-color: var(--s-border); color: var(--s-dark); font-weight: 700; box-shadow: 0 0 0 3px #d500f928; }
+.btn.on-u { background: #fff8f0; border-color: #ff3d00; color: #b02000; font-weight: 700; box-shadow: 0 0 0 3px #ff3d0018; }
+.ctr { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--textm); align-self: center; }
+.ctr span { color: var(--text); font-weight: 600; }
+
+.grid { max-width: 1280px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(286px, 1fr)); gap: 12px; }
+
+.card {
+  background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 17px 17px 15px; cursor: pointer; text-decoration: none;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s;
+  position: relative; overflow: hidden;
+}
+.card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; border-radius: 13px 0 0 13px; }
+.card.vA::before { background: var(--a-neon); box-shadow: 2px 0 14px #00e67655; }
+.card.vT::before { background: var(--t-neon); box-shadow: 2px 0 14px #ff6d0055; }
+.card.vS::before { background: var(--s-neon); box-shadow: 2px 0 14px #d500f955; }
+.card:hover { transform: translateY(-3px); border-color: #ccc8bf; }
+.card.vA:hover { box-shadow: 0 8px 28px #00e67618; }
+.card.vT:hover { box-shadow: 0 8px 28px #ff6d0018; }
+.card.vS:hover { box-shadow: 0 8px 28px #d500f918; }
+.card.hidden { display: none !important; }
+
+.ctop { display: flex; align-items: center; gap: 10px; }
+.clogo { width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; object-fit: contain; padding: 1px; }
+.clogo-ph { width: 34px; height: 34px; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: var(--textm); }
+.cname { flex: 1; font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--text); padding-left: 4px; line-height: 1.2; }
+.star { font-size: 14px; color: #f4a020; flex-shrink: 0; }
+
+.vbadge { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; width: fit-content; font-family: 'JetBrains Mono', monospace; }
+.vA .vbadge { background: var(--a-bg); color: var(--a-dark); border: 1.5px solid var(--a-border); }
+.vT .vbadge { background: var(--t-bg); color: var(--t-dark); border: 1.5px solid var(--t-border); }
+.vS .vbadge { background: var(--s-bg); color: var(--s-dark); border: 1.5px solid var(--s-border); }
+.vdot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.vA .vdot { background: var(--a-neon); box-shadow: 0 0 5px var(--a-neon); }
+.vT .vdot { background: var(--t-neon); box-shadow: 0 0 5px var(--t-neon); }
+.vS .vdot { background: var(--s-neon); box-shadow: 0 0 5px var(--s-neon); }
+
+.ccat { font-size: 11px; color: var(--textm); line-height: 1.3; }
+.cusage { font-size: 12.5px; color: var(--text2); line-height: 1.55; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ctags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag { background: var(--bg); border: 1px solid var(--border); border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 7px; color: var(--textm); }
+.tag.fw { background: #fffbee; border-color: #f4a020; color: #7a4f00; }
+.tag.ut { background: transparent; border: none; color: var(--textm); font-family: 'Inter', sans-serif; font-size: 10px; padding: 2px 3px; }
+.cwhy { font-size: 11.5px; color: var(--text2); font-style: italic; line-height: 1.45; border-top: 1px solid var(--border); padding-top: 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.empty { grid-column: 1/-1; text-align: center; padding: 80px 24px; color: var(--textm); display: none; }
+.empty.visible { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="h-left">
+      <h1><span class="hi">Outils</span></h1>
+      <div class="h-brand-name">Trousse à outils IA Étudiants</div>
+      <p>31 outils pour bosser mieux, plus vite et épater en stage · 31 mars 2026</p>
+    </div>
+    <div class="h-right">
+      <div class="h-stats-wrap">
+        <div class="hs a"><span class="hs-dot"></span><span class="hs-n">9</span><span class="hs-l">Adopter</span></div>
+        <div class="hs t"><span class="hs-dot"></span><span class="hs-n">9</span><span class="hs-l">Tester</span></div>
+        <div class="hs s"><span class="hs-dot"></span><span class="hs-n">13</span><span class="hs-l">Surveiller</span></div>
+      </div>
+      <div class="h-signature">Laurence Bastet-Saussol</div>
+    </div>
+  </div>
+  <div class="h-accent-line"></div>
+</header>
+
+<div class="filters">
+  <div class="sw">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="search" placeholder="Rechercher un outil…">
+  </div>
+  <div class="fgrp">
+    <label>Verdict</label>
+    <button class="btn" data-f="verdict" data-v="ADOPTER" data-c="on-a" onclick="tf(this)">● Adopter</button>
+    <button class="btn" data-f="verdict" data-v="TESTER" data-c="on-t" onclick="tf(this)">● Tester</button>
+    <button class="btn" data-f="verdict" data-v="SURVEILLER" data-c="on-s" onclick="tf(this)">● Surveiller</button>
+  </div>
+  <div class="fgrp">
+    <label>Usage</label>
+    <button class="btn" data-f="usage" data-v="Recherche" data-c="on-u" onclick="tf(this)">Recherche &amp; Veille</button>
+    <button class="btn" data-f="usage" data-v="Marketing" data-c="on-u" onclick="tf(this)">Marketing</button>
+    <button class="btn" data-f="usage" data-v="Pédagogie" data-c="on-u" onclick="tf(this)">Pédagogie</button>
+    <button class="btn" data-f="usage" data-v="Productivité" data-c="on-u" onclick="tf(this)">Productivité</button>
+  </div>
+  <button class="btn" onclick="reset()">✕ Reset</button>
+  <div class="ctr"><span id="cnt">31</span> / 31</div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const T=[
+  {n:"ChatGPT",c:"LLM généraliste — génération et raisonnement",v:"ADOPTER",vc:"vA",s:true,u:"Rédiger, analyser, structurer, reformuler. L'assistant IA de référence pour tous tes travaux.",w:"Indispensable dès maintenant. Rapports, résumés de cours, préparation d'entretiens, aide au code.",tags:["TTT"],us:["Productivité"],url:"https://chat.openai.com",d:"openai.com"},
+  {n:"NotebookLM",c:"Analyse et synthèse de documents",v:"ADOPTER",vc:"vA",s:true,u:"Transformer un corpus de docs en base de connaissance interrogeable et en synthèses structurées.",w:"Parfait pour les partiels, soutenances et rapports de stage. Ingère tes cours et répond à tes questions.",tags:["TTT","TTS"],us:["Recherche","Productivité"],url:"https://notebooklm.google.com",d:"notebooklm.google.com"},
+  {n:"Perplexity",c:"Moteur de recherche IA avec sources",v:"ADOPTER",vc:"vA",s:true,u:"Recherche web IA avec citations vérifiables — l'alternative sérieuse à Google.",w:"Remplace Google pour toute recherche approfondie. Sources citées, réponses fiables. Idéal pour les bibliographies.",tags:["TTT"],us:["Recherche"],url:"https://www.perplexity.ai",d:"perplexity.ai"},
+  {n:"Gamma",c:"Génération de présentations IA",v:"ADOPTER",vc:"vA",s:true,u:"Créer des présentations professionnelles depuis un brief ou un document en quelques minutes.",w:"Fini les nuits sur les slides. Génère une présentation soignée depuis tes notes de cours.",tags:["TTT"],us:["Marketing","Productivité"],url:"https://gamma.app",d:"gamma.app"},
+  {n:"ElevenLabs",c:"Synthèse vocale IA — clonage de voix",v:"ADOPTER",vc:"vA",s:true,u:"Générer des voix synthétiques réalistes pour des contenus audio ou vidéo sans matériel de studio.",w:"Utile pour les projets créatifs, présentations vidéo ou contenus réseaux sociaux en stage.",tags:["TTS"],us:["Marketing"],url:"https://elevenlabs.io",d:"elevenlabs.io"},
+  {n:"Napkin",c:"Visualisation IA de concepts et idées",v:"ADOPTER",vc:"vA",s:true,u:"Transformer un texte en schéma, diagramme ou infographie directement depuis l'interface.",w:"Idéal pour illustrer un rapport sans compétences design. Résultat professionnel en 2 minutes.",tags:["TTI"],us:["Marketing","Productivité"],url:"https://www.napkin.ai",d:"napkin.ai"},
+  {n:"Wispr Flow",c:"Dictée vocale IA — partout dans le navigateur",v:"ADOPTER",vc:"vA",s:true,u:"Dicter dans n'importe quel champ de saisie du navigateur avec correction IA automatique.",w:"Rédiger un mail ou un compte rendu en parlant plutôt qu'en tapant. Gain de temps immédiat.",tags:["STT"],us:["Productivité"],url:"https://wisprflow.com",d:"wisprflow.com"},
+  {n:"ACTIF",c:"Framework — structuration de prompts IA",v:"ADOPTER",vc:"vA",s:true,u:"Méthode pour formuler des demandes IA efficaces : Acte, Contexte, Tâche, Instructions, Format.",w:"La base pour obtenir de bons résultats avec n'importe quel outil IA. A apprendre en premier.",tags:["Framework"],us:["Pédagogie","Productivité"],url:null,d:null},
+  {n:"Architext",c:"Conception d'assistants IA personnalisés",v:"ADOPTER",vc:"vA",s:true,u:"Processus guidé pour concevoir son propre assistant IA avec un system prompt structuré.",w:"Créer un assistant IA sur mesure pour son domaine d'études. Différenciateur fort en entretien.",tags:["Framework"],us:["Pédagogie","Productivité"],url:null,d:null},
+  {n:"Mistral Le Chat",c:"LLM souverain français (hébergement EU)",v:"TESTER",vc:"vT",s:true,u:"Alternative française à ChatGPT, hébergée en Europe. Utile dans les contextes avec contraintes RGPD.",w:"À connaître pour les stages dans des entreprises qui restreignent les outils non-européens.",tags:["TTT"],us:["Productivité"],url:"https://chat.mistral.ai",d:"mistral.ai"},
+  {n:"HeyGen",c:"Vidéo IA — avatar parlant et doublage",v:"TESTER",vc:"vT",s:true,u:"Créer des vidéos avec avatar IA réaliste parlant à partir d'un script, sans caméra.",w:"Pour les projets vidéo, exposés en ligne ou contenus de communication en stage.",tags:["TTV"],us:["Marketing"],url:"https://www.heygen.com",d:"heygen.com"},
+  {n:"LeonardoAI",c:"Génération d'images IA — contrôle avancé",v:"TESTER",vc:"vT",s:false,u:"Générer des images IA de qualité professionnelle avec contrôle du style et droits commerciaux.",w:"Pour illustrer des rapports ou projets créatifs sans budget photo.",tags:["TTI"],us:["Marketing"],url:"https://leonardo.ai",d:"leonardo.ai"},
+  {n:"Adobe Express",c:"Création visuelle — social media et docs",v:"TESTER",vc:"vT",s:false,u:"Créer des visuels professionnels (posts, flyers, docs) depuis des templates prêts à l'emploi.",w:"Idéal pour les missions de communication en stage : posts LinkedIn, visuels internes.",tags:["TTI"],us:["Marketing"],url:"https://www.adobe.com/express",d:"adobe.com"},
+  {n:"Consensus",c:"Recherche scientifique IA — peer-reviewed",v:"TESTER",vc:"vT",s:true,u:"Interroger 200M+ publications peer-reviewed pour trouver des sources académiques fiables.",w:"Indispensable pour les mémoires et thèses qui nécessitent des références scientifiques solides.",tags:["TTT"],us:["Recherche"],url:"https://consensus.app",d:"consensus.app"},
+  {n:"Gladia",c:"Transcription audio IA avec diarisation",v:"TESTER",vc:"vT",s:true,u:"Transcrire des fichiers audio et vidéo avec identification automatique des locuteurs.",w:"Transcrire un cours enregistré, une interview de terrain ou une réunion en stage.",tags:["STT"],us:["Productivité"],url:"https://www.gladia.io",d:"gladia.io"},
+  {n:"CAPTE",c:"Framework — évaluation critique des outputs IA",v:"TESTER",vc:"vT",s:false,u:"Méthode pour évaluer la qualité d'une réponse IA : Cohérence, Acuité, Pertinence, Traçabilité, Exhaustivité.",w:"Apprendre à ne pas avaler tout ce que l'IA produit. Compétence clé pour travailler sérieusement.",tags:["Framework"],us:["Pédagogie","Productivité"],url:null,d:null},
+  {n:"CRISTAL",c:"Framework — structuration de projets IA",v:"TESTER",vc:"vT",s:false,u:"Cadre pour déployer un projet IA : Contexte, Risques, Impacts, Stratégie, Tactiques, Apprentissages.",w:"Utile pour structurer un projet de stage ou un mémoire intégrant l'IA comme levier.",tags:["Framework"],us:["Pédagogie","Productivité"],url:null,d:null},
+  {n:"Pimento",c:"Génération images IA — cohérence de marque",v:"TESTER",vc:"vT",s:false,u:"Générer des images IA cohérentes avec une identité visuelle ou une charte graphique.",w:"Pour les stages en marketing : produire des visuels alignés avec la charte de l'entreprise.",tags:["TTI"],us:["Marketing"],url:"https://www.pimento.design",d:"pimento.design"},
+  {n:"Chatbase",c:"Création de chatbots IA personnalisés",v:"SURVEILLER",vc:"vS",s:false,u:"Construire un chatbot IA entraîné sur ses propres documents, intégrable sur un site web.",w:"Projet intéressant pour un stage en digital ou une initiative entrepreneuriale.",tags:["TTT"],us:["Marketing"],url:"https://www.chatbase.co",d:"chatbase.co"},
+  {n:"Auphonic",c:"Post-production audio IA automatisée",v:"SURVEILLER",vc:"vS",s:false,u:"Améliorer automatiquement la qualité d'un enregistrement audio.",w:"Si tu fais des podcasts ou des présentations enregistrées dans des conditions imparfaites.",tags:["STT"],us:["Productivité"],url:"https://auphonic.com",d:"auphonic.com"},
+  {n:"ResearchRabbit",c:"Cartographie de littérature académique",v:"SURVEILLER",vc:"vS",s:false,u:"Visualiser les liens entre articles académiques et explorer un champ de recherche efficacement.",w:"Très utile pour le démarrage d'un mémoire ou d'une thèse.",tags:["TTT"],us:["Recherche"],url:"https://www.researchrabbit.ai",d:"researchrabbit.ai"},
+  {n:"Elicit",c:"Extraction de données depuis papers",v:"SURVEILLER",vc:"vS",s:false,u:"Extraire et comparer automatiquement les données de plusieurs articles scientifiques.",w:"Pour les mémoires quantitatifs. Gain de temps considérable sur la phase de lecture.",tags:["TTT"],us:["Recherche"],url:"https://elicit.com",d:"elicit.com"},
+  {n:"Hedra",c:"Animation de portraits IA — vidéo légère",v:"SURVEILLER",vc:"vS",s:false,u:"Animer une photo fixe avec une voix pour créer une vidéo parlante sans tournage.",w:"Alternative légère à HeyGen pour des projets vidéo simples.",tags:["TTV"],us:["Marketing"],url:"https://www.hedra.com",d:"hedra.com"},
+  {n:"GitMind",c:"Mind mapping IA",v:"SURVEILLER",vc:"vS",s:false,u:"Créer des cartes mentales depuis un sujet ou un texte avec assistance IA.",w:"Pour structurer une pensée, préparer un exposé ou visualiser un plan de rapport.",tags:["TTT"],us:["Productivité"],url:"https://gitmind.com",d:"gitmind.com"},
+  {n:"ChatPDF",c:"Analyse de PDF par IA",v:"SURVEILLER",vc:"vS",s:false,u:"Interroger un PDF en langage naturel pour en extraire l'essentiel rapidement.",w:"Pratique pour lire vite un article dense. NotebookLM est plus puissant sur plusieurs docs.",tags:["TTT"],us:["Recherche"],url:"https://www.chatpdf.com",d:"chatpdf.com"},
+  {n:"Quillbot",c:"Réécriture et paraphrase IA",v:"SURVEILLER",vc:"vS",s:false,u:"Reformuler un texte en préservant le sens, dans différents styles.",w:"Utile pour reformuler un paragraphe maladroit. ChatGPT fait souvent mieux avec une bonne instruction.",tags:["TTT"],us:["Productivité"],url:"https://quillbot.com",d:"quillbot.com"},
+  {n:"Jan.ai",c:"LLM local — offline, confidentialité totale",v:"SURVEILLER",vc:"vS",s:false,u:"Faire tourner un modèle IA en local sur son ordinateur, sans connexion ni cloud.",w:"Pour les curieux et profils techniques. Utile avec des données confidentielles en stage.",tags:["TTT"],us:["Productivité"],url:"https://jan.ai",d:"jan.ai"},
+  {n:"Magnific AI",c:"Upscaling et amélioration images IA",v:"SURVEILLER",vc:"vS",s:false,u:"Agrandir et améliorer la qualité d'une image générée ou existante sans perte de détail.",w:"Outil de finition pour les projets visuels avancés.",tags:["ITI"],us:["Marketing"],url:"https://magnific.ai",d:"magnific.ai"},
+  {n:"SciSpace",c:"Lecture et analyse de papers scientifiques",v:"SURVEILLER",vc:"vS",s:false,u:"Comprendre un article scientifique rapidement avec Q&A sur le PDF.",w:"Très utile pour les étudiants en sciences. À utiliser quand tu bloques sur un paper complexe.",tags:["TTT"],us:["Recherche"],url:"https://scispace.com",d:"scispace.com"},
+  {n:"QuizWizard",c:"Génération de quiz IA depuis documents",v:"SURVEILLER",vc:"vS",s:false,u:"Créer automatiquement des quiz et QCM depuis ses cours ou ses notes pour réviser.",w:"Génère des questions de révision depuis tes fiches en quelques secondes. Idéal avant les partiels.",tags:["TTT"],us:["Pédagogie"],url:"https://quizwizard.ai",d:"quizwizard.ai"},
+  {n:"Poe",c:"Agrégateur de modèles IA",v:"SURVEILLER",vc:"vS",s:false,u:"Accéder à de multiples modèles IA (GPT-4, Claude, Llama) depuis une seule interface.",w:"Pour comparer les modèles et trouver celui qui répond le mieux à un besoin précis.",tags:["TTT"],us:["Productivité"],url:"https://poe.com",d:"poe.com"}
+];
+
+let aV=null, aU=new Set(), sV="";
+
+function logo(t){
+  const i=t.n.substring(0,2).toUpperCase();
+  if(!t.d) return `<div class="clogo-ph">${i}</div>`;
+  return `<img class="clogo" src="https://www.google.com/s2/favicons?domain=${t.d}&sz=64" alt="${t.n}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="clogo-ph" style="display:none">${i}</div>`;
+}
+
+function build(){
+  const g=document.getElementById("grid");
+  T.forEach(t=>{
+    const a=document.createElement("a");
+    a.className=`card ${t.vc}`;
+    a.href=t.url||"javascript:void(0)";
+    if(t.url){a.target="_blank";a.rel="noopener";}
+    a.dataset.verdict=t.v;
+    a.dataset.usages=t.us.join(",");
+    a.dataset.s=`${t.n} ${t.c} ${t.u}`.toLowerCase();
+    const tTags=t.tags.map(x=>`<span class="tag${x==='Framework'?' fw':''}">${x}</span>`).join("");
+    const uTags=t.us.map(x=>`<span class="tag ut">${x}</span>`).join("");
+    a.innerHTML=`
+      <div class="ctop">${logo(t)}<div class="cname">${t.n}</div>${t.s?'<div class="star">★</div>':''}</div>
+      <div class="vbadge"><span class="vdot"></span>${t.v}</div>
+      <div class="ccat">${t.c}</div>
+      <div class="cusage">${t.u}</div>
+      <div class="ctags">${tTags}${uTags}</div>
+      <div class="cwhy">${t.w}</div>`;
+    g.appendChild(a);
+  });
+  g.insertAdjacentHTML("beforeend","<div class='empty'><div style='font-size:36px'>○</div><p>Aucun résultat.</p></div>");
+  filter();
+}
+
+function filter(){
+  const cs=document.querySelectorAll(".card");
+  let n=0;
+  cs.forEach(c=>{
+    const mV=!aV||c.dataset.verdict===aV;
+    const mU=aU.size===0||[...aU].some(u=>c.dataset.usages.includes(u));
+    const mS=!sV||c.dataset.s.includes(sV);
+    const ok=mV&&mU&&mS;
+    c.classList.toggle("hidden",!ok);
+    if(ok)n++;
+  });
+  document.getElementById("cnt").textContent=n;
+  const e=document.querySelector(".empty");
+  if(e)e.classList.toggle("visible",n===0);
+}
+
+function tf(b){
+  const f=b.dataset.f,v=b.dataset.v,c=b.dataset.c;
+  if(f==="verdict"){
+    if(aV===v){aV=null;b.className="btn";}
+    else{document.querySelectorAll("[data-f='verdict']").forEach(x=>x.className="btn");aV=v;b.classList.add(c);}
+  } else {
+    if(aU.has(v)){aU.delete(v);b.className="btn";}
+    else{aU.add(v);b.classList.add(c);}
+  }
+  filter();
+}
+
+function reset(){
+  aV=null;aU.clear();sV="";
+  document.getElementById("search").value="";
+  document.querySelectorAll("[data-f]").forEach(b=>b.className="btn");
+  filter();
+}
+
+document.getElementById("search").addEventListener("input",function(){sV=this.value.toLowerCase().trim();filter();});
+build();
+</script>
+</body>
+</html>
